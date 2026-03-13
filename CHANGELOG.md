@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] - 2026-03-13
+
+### Added
+
+- `fallback_routes` database table with unique slug constraint, handler, handler_type, module, params (JSON), and is_active fields
+- `FallbackRoute` Eloquent model with `WithDeleteToken` trait, array cast for params, boolean cast for is_active
+- `FallbackRoutingMiddleware` — performs single DB lookup per request and swaps the route action before `$route->run()`, supporting livewire, controller, and view handler types
+- `FallbackService` with `register()`, `forget()`, `exists()`, `registerMany()`, and `clearCache()` methods; `register()` uses `updateOrCreate` for idempotent calls
+- `Fallback` facade bound to `synfallback` singleton
+- `SynFallbackServiceProvider` — registers catch-all route via `app()->booted()` to guarantee it is always registered last, after all explicit module routes
+- Per-slug caching via `Cache::remember("synfallback:slug:{slug}", $ttl)` with automatic invalidation on `register()` and `forget()`
+- Configurable cache TTL via publishable `config/synfallback.php` (`cache_ttl`, default 60 seconds; set to 0 to disable)
+- `synfallback:list` Artisan command with `--module=` and `--active` filter options
+- Backend admin UI (`/admin/fallback/`) restricted to the dev role (`has-role:dev`):
+  - `FallbackRouteList` Livewire component — table with search, module filter, active filter, inline toggle, and delete with confirm dialog
+  - `FallbackRouteForm` Livewire component — create/edit form with slug, handler, handler_type select, module, params JSON textarea, and is_active toggle
+- Translation files (`lang/en/labels.php`, `menu.php`, `acl.php`)
+- Single-item backend navigation entry in `module.json` (no sub-menu)
+- Full test suite: 45 tests, 85 assertions across Unit, Feature, and Backend suites
