@@ -110,7 +110,8 @@ describe('FallbackRoutingMiddleware', function (): void {
         $request->setRouteResolver(fn () => $route);
 
         $this->middleware->handle($request, function ($req) use ($route): Response {
-            expect($route->getAction('uses'))->toBe('App\\Livewire\\FakePage');
+            expect($route->getAction('uses'))->toBe(\Livewire\Mechanisms\HandleRouting\LivewirePageController::class.'@__invoke');
+            expect($route->getAction('livewire_component'))->toBe('App\\Livewire\\FakePage');
 
             return response('ok', 200);
         });

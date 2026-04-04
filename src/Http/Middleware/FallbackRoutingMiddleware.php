@@ -7,6 +7,7 @@ namespace VmEngine\SynFallback\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Livewire\Mechanisms\HandleRouting\LivewirePageController;
 use Symfony\Component\HttpFoundation\Response;
 use VmEngine\SynFallback\Models\FallbackRoute;
 
@@ -37,8 +38,15 @@ class FallbackRoutingMiddleware
             $handler = $fallback->handler;
             $params = $fallback->params ?? [];
             $action['uses'] = fn () => view($handler, $params);
+        } elseif ($fallback->handler_type === 'livewire') {
+            // Mirror how Route::livewire() works: delegate to LivewirePageController
+            // and store the component name/alias in livewire_component.
+            // Append @__invoke so Str::parseCallback() resolves the method correctly
+            // (Route::get() does this automatically via RouteAction::makeInvokable()).
+            $action['uses'] = LivewirePageController::class.'@__invoke';
+            $action['controller'] = LivewirePageController::class.'@__invoke';
+            $action['livewire_component'] = $fallback->handler;
         } else {
-            // 'livewire' — class FQCN or registered alias
             // 'controller' — invokable class or 'Class@method' string
             $action['uses'] = $fallback->handler;
             $action['controller'] = $fallback->handler;
