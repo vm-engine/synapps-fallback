@@ -8,6 +8,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Livewire\Mechanisms\HandleRouting\LivewirePageController;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use VmEngine\SynFallback\Facades\Fallback;
 use VmEngine\SynFallback\Http\Middleware\FallbackRoutingMiddleware;
@@ -110,7 +111,7 @@ describe('FallbackRoutingMiddleware', function (): void {
         $request->setRouteResolver(fn () => $route);
 
         $this->middleware->handle($request, function ($req) use ($route): Response {
-            expect($route->getAction('uses'))->toBe(\Livewire\Mechanisms\HandleRouting\LivewirePageController::class.'@__invoke');
+            expect($route->getAction('uses'))->toBe(LivewirePageController::class.'@__invoke');
             expect($route->getAction('livewire_component'))->toBe('App\\Livewire\\FakePage');
 
             return response('ok', 200);
