@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4] - 2026-04-20
+
+### Changed
+
+- `FallbackRoutingMiddleware` now caches a plain array (`handler_type`, `handler`, `params`) instead of the hydrated `FallbackRoute` model — smaller cache payload, no Eloquent rehydration on cache hits, and cleaner separation between storage and runtime dispatch
+- Extracted the DB lookup into a private `lookup()` method with a typed array-shape return for PHPStan
+
+### Notes
+
+- Upgrading: flush the application cache once (`php artisan cache:clear`) so existing `synfallback:slug:*` entries (serialized models) are purged. Fresh requests repopulate the cache with the new array format. TTL-expired entries auto-heal without manual action.
+
+## [1.0.3] - 2026-04-07
+
+### Added
+
+- Indonesian (`id`) translations for `labels.php`, `menu.php`, and `acl.php`
+
+## [1.0.2] - 2026-04-06
+
+### Fixed
+
+- Made the `fallback_routes` migration idempotent via a `Schema::hasTable()` guard — safe to re-run in stacked test suites and multi-tenant setups
+- Corrected import ordering in `FallbackRoutingTest` to satisfy Pint
+
 ## [1.0.1] - 2026-04-04
 
 ### Fixed

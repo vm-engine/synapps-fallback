@@ -1,6 +1,6 @@
 {
     "name": "vm-engine/synapps-fallback",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "description": "Database-driven dynamic fallback route registry for Synapse modules",
     "keywords": [
         "laravel",

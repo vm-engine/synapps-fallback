@@ -18,14 +18,13 @@ class FallbackRoutingMiddleware
         $path = ltrim($request->path(), '/');
         $ttl = config('synfallback.cache_ttl', 60);
 
-        /** @var FallbackRoute|null $fallback */
         $fallback = $ttl > 0
             ? Cache::remember(
                 "synfallback:slug:{$path}",
                 $ttl,
-                fn () => FallbackRoute::where('slug', $path)->where('is_active', true)->first()
+                fn () => $this->lookup($path)
             )
-            : FallbackRoute::where('slug', $path)->where('is_active', true)->first();
+            : $this->lookup($path);
 
         if (! $fallback) {
             abort(404);
@@ -34,30 +33,50 @@ class FallbackRoutingMiddleware
         $route = $request->route();
         $action = $route->getAction();
 
-        if ($fallback->handler_type === 'view') {
-            $handler = $fallback->handler;
-            $params = $fallback->params ?? [];
+        $handlerType = $fallback['handler_type'];
+        $handler = $fallback['handler'];
+        $params = $fallback['params'];
+
+        if ($handlerType === 'view') {
             $action['uses'] = fn () => view($handler, $params);
-        } elseif ($fallback->handler_type === 'livewire') {
+        } elseif ($handlerType === 'livewire') {
             // Mirror how Route::livewire() works: delegate to LivewirePageController
             // and store the component name/alias in livewire_component.
             // Append @__invoke so Str::parseCallback() resolves the method correctly
             // (Route::get() does this automatically via RouteAction::makeInvokable()).
             $action['uses'] = LivewirePageController::class.'@__invoke';
             $action['controller'] = LivewirePageController::class.'@__invoke';
-            $action['livewire_component'] = $fallback->handler;
+            $action['livewire_component'] = $handler;
         } else {
             // 'controller' — invokable class or 'Class@method' string
-            $action['uses'] = $fallback->handler;
-            $action['controller'] = $fallback->handler;
+            $action['uses'] = $handler;
+            $action['controller'] = $handler;
         }
 
         $route->setAction($action);
 
-        foreach ($fallback->params ?? [] as $key => $value) {
+        foreach ($params as $key => $value) {
             $route->setParameter($key, $value);
         }
 
         return $next($request);
+    }
+
+    /**
+     * @return array{handler_type: string, handler: string, params: array<string, mixed>}|null
+     */
+    private function lookup(string $path): ?array
+    {
+        $fallback = FallbackRoute::where('slug', $path)->where('is_active', true)->first();
+
+        if (! $fallback) {
+            return null;
+        }
+
+        return [
+            'handler_type' => $fallback->handler_type,
+            'handler' => $fallback->handler,
+            'params' => $fallback->params ?? [],
+        ];
     }
 }
