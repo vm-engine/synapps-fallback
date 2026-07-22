@@ -53,6 +53,8 @@ GET /unknown
 | `controller` | `App\Http\Controllers\Ctrl@show` | Route action swap → controller method |
 | `view` | `'cms::livewire.page'` | `view($handler, $params)` closure |
 
+**`livewire` handler resolution (since v1.0.1):** the action swap sets `uses` **and** `controller` to `LivewirePageController::class.'@__invoke'` and stores the component FQCN/alias on the action's `livewire_component` key — mirroring exactly what `Route::livewire()` does internally, rather than passing the component class as `uses` directly (which doesn't work; Livewire resolves the component from `livewire_component`, not from the route action callable).
+
 ---
 
 ## API (Consumer Module Usage)
@@ -86,7 +88,9 @@ Fallback::registerMany([
 
 ## Caching
 
-`FallbackRoutingMiddleware` uses `Cache::remember("synfallback:slug:{$path}", $ttl, ...)` per request. Cache is automatically invalidated by `FallbackService::clearCache()` on every `register()` and `forget()` mutation.
+`FallbackRoutingMiddleware` uses `Cache::remember("synfallback:slug:{$path}", $ttl, ...)` per request. Since v1.0.4, the cached value is a plain array shape (`handler_type`, `handler`, `params` — see `lookup()`'s return type), not the hydrated `FallbackRoute` model — smaller payload, no Eloquent rehydration on cache hits. Cache is automatically invalidated by `FallbackService::clearCache()` on every `register()` and `forget()` mutation.
+
+> Upgrading from pre-v1.0.4: run `php artisan cache:clear` once to purge stale model-shaped cache entries; TTL-expired entries self-heal without action.
 
 Configure TTL in `config/synfallback.php` (publish to override):
 ```php

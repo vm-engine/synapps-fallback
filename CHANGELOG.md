@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.5] - 2026-07-22
+
+### Changed
+- Removed the stale hardcoded `"version"` field from `composer.json` so Composer derives the version from git tags, consistent with the other Synapse packages.
+- `module.json` now declares `is_package: true` and an explicit `load_priority: 99`.
+
+### Documentation
+- `CLAUDE.md`/`README.md` corrected dependency versions (PHP 8.2+, Livewire transitive via `vm-engine/synapse` ^4.0), the VCS-repository installation snippet, and documented the `livewire` handler-resolution mechanism (`LivewirePageController@__invoke` + `livewire_component` action key) and the v1.0.4 array-shaped cache payload with its upgrade note.
+
 ## [1.0.4] - 2026-04-20
 
 ### Changed

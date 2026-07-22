@@ -8,10 +8,12 @@
     },
     "name": "Synapse Fallback Routes",
     "description": "Database-driven dynamic fallback route registry for Synapse modules.",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "author": "Adods",
     "email": "theadods@gmail.com",
     "url_prefix": "fallback",
+    "load_priority": 99,
+    "is_package": true,
     "dependencies": {
         "npm": {
             "main": {},

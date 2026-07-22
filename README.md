@@ -8,24 +8,29 @@ Any module registers its dynamic slugs into a single `fallback_routes` table. A 
 
 ## Requirements
 
-- PHP 8.3+
+- PHP 8.2+
 - Laravel 12.x
-- Livewire 3.x
+- Livewire (transitive via `vm-engine/synapse`, currently ^4.0)
 - `vm-engine/synapse` ^2.2
-- `vm-engine/synapps-auth` ^1.0
+- `vm-engine/synapps-auth` (dev-role check on the admin UI only)
 
 ---
 
 ## Installation
 
-**1. Add to your main `composer.json`:**
+**1. Add the VCS repository to your main `composer.json`** — this is a private package, not published on Packagist, so Composer needs to be told where to fetch it from **before** you require it:
 
 ```json
-"repositories": {
-    "vm-engine/synapps-fallback": { "type": "path", "url": "packages/synapps-fallback" }
-},
-"require": {
-    "vm-engine/synapps-fallback": "@dev"
+{
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "ssh://git@repo.4visionmedia.com:40288/vm-engine/synapps-fallback.git"
+        }
+    ],
+    "require": {
+        "vm-engine/synapps-fallback": "^1.0"
+    }
 }
 ```
 
@@ -106,6 +111,8 @@ Fallback::registerMany([
 | `controller` | `App\Http\Controllers\CmsController@show` | Controller method |
 | `view` | `'cms::livewire.page'` | `view($handler, $params)` response |
 
+For `livewire`, the middleware delegates to `Livewire\Mechanisms\HandleRouting\LivewirePageController@__invoke` — mirroring exactly how `Route::livewire()` registers a route — with the component FQCN/alias stored on the route action's `livewire_component` key rather than passed as `uses`. You don't need to know this to use `Fallback::register()`, but it matters if you're inspecting `$route->getAction()` yourself or writing a similar middleware.
+
 ---
 
 ## Configuration
@@ -128,7 +135,9 @@ return [
 
 ## Caching
 
-Each slug lookup is cached under `synfallback:slug:{slug}`. The cache is automatically invalidated by `Fallback::register()` and `Fallback::forget()`. Set `cache_ttl` to `0` to disable caching entirely (useful for development).
+Each slug lookup is cached under `synfallback:slug:{slug}` as a plain array (`handler_type`, `handler`, `params`) — not the hydrated `FallbackRoute` model — since v1.0.4, keeping the cache payload small and avoiding an Eloquent rehydration on every cache hit. The cache is automatically invalidated by `Fallback::register()` and `Fallback::forget()`. Set `cache_ttl` to `0` to disable caching entirely (useful for development).
+
+> **Upgrading from before v1.0.4:** run `php artisan cache:clear` once to purge any existing `synfallback:slug:*` entries serialized in the old model format. Entries that expire naturally (TTL) self-heal without any action.
 
 ---
 
