@@ -119,6 +119,7 @@ class FallbackRouteList extends Component
             ->pluck('module')
             ->sort()
             ->values()
+            ->map(fn ($module) => ['value' => $module, 'label' => $module])
             ->toArray();
     }
 

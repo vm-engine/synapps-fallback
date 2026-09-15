@@ -49,16 +49,34 @@
 
             <div class="border-t border-gray-100 dark:border-gray-800">
                 <div class="max-w-full overflow-x-auto">
-                    <table class="datatable min-w-full" width="100%" cellspacing="0">
+                    <table
+                        class="datatable min-w-full"
+                        width="100%"
+                        cellspacing="0"
+                    >
                         <thead>
                             <tr>
-                                <th><p>{{ __('fallback::labels.no') }}</p></th>
-                                <th><p>{{ __('fallback::labels.slug') }}</p></th>
-                                <th><p>{{ __('fallback::labels.handler') }}</p></th>
-                                <th><p>{{ __('fallback::labels.handler_type') }}</p></th>
-                                <th><p>{{ __('fallback::labels.module') }}</p></th>
-                                <th><p>{{ __('fallback::labels.status') }}</p></th>
-                                <th><p>{{ __('fallback::labels.actions') }}</p></th>
+                                <th>
+                                    <p>{{ __('fallback::labels.no') }}</p>
+                                </th>
+                                <th>
+                                    <p>{{ __('fallback::labels.slug') }}</p>
+                                </th>
+                                <th>
+                                    <p>{{ __('fallback::labels.handler') }}</p>
+                                </th>
+                                <th>
+                                    <p>{{ __('fallback::labels.handler_type') }}</p>
+                                </th>
+                                <th>
+                                    <p>{{ __('fallback::labels.module') }}</p>
+                                </th>
+                                <th>
+                                    <p>{{ __('fallback::labels.status') }}</p>
+                                </th>
+                                <th>
+                                    <p>{{ __('fallback::labels.actions') }}</p>
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
@@ -72,12 +90,17 @@
                                         <p class="font-mono text-sm">{{ $route->slug }}</p>
                                     </td>
                                     <td>
-                                        <p class="max-w-xs truncate font-mono text-sm" title="{{ $route->handler }}">
+                                        <p
+                                            class="max-w-xs truncate font-mono text-sm"
+                                            title="{{ $route->handler }}"
+                                        >
                                             {{ $route->handler }}
                                         </p>
                                     </td>
                                     <td>
-                                        <span class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300">
+                                        <span
+                                            class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300"
+                                        >
                                             {{ $route->handler_type }}
                                         </span>
                                     </td>
@@ -92,11 +115,15 @@
                                             wire:click="toggleActive({{ $route->id }})"
                                             title="{{ __('fallback::labels.toggle_status') }}"
                                         >
-                                            <span class="fa-solid {{ $route->is_active ? 'fa-check' : 'fa-xmark' }} mr-1"></span>
+                                            <span
+                                                class="fa-solid {{ $route->is_active ? 'fa-check' : 'fa-xmark' }} mr-1"
+                                            ></span>
                                             {{ $route->is_active ? __('fallback::labels.active') : __('fallback::labels.inactive') }}
                                         </button>
-                                        @else
-                                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium {{ $route->is_active ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300' : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300' }}">
+                                    @else
+                                        <span
+                                            class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium {{ $route->is_active ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300' : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300' }}"
+                                        >
                                             {{ $route->is_active ? __('fallback::labels.active') : __('fallback::labels.inactive') }}
                                         </span>
                                         @endcanAccess
@@ -140,7 +167,10 @@
                             @endforeach
                             @if ($this->routeList->isEmpty())
                                 <tr>
-                                    <td colspan="7" class="py-8 text-center text-gray-400 dark:text-gray-600">
+                                    <td
+                                        colspan="7"
+                                        class="py-8 text-center text-gray-400 dark:text-gray-600"
+                                    >
                                         {{ __('fallback::labels.no_routes') }}
                                     </td>
                                 </tr>
@@ -180,25 +210,26 @@
                 <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
                     {{ __('fallback::labels.module') }}
                 </label>
-                <x-synapse-select
-                    id="filterModule"
-                    name="filterModule"
-                    wire:model.live="filterModule"
-                    :options="array_merge(['' => '-- ' . __('fallback::labels.all') . ' --'], array_combine($this->modules, $this->modules))"
+                <x-synapse-adv-select
+                    wire-model="filterModule"
+                    :live="true"
+                    :options="array_merge(
+                        [['value' => '', 'label' => '-- ' . __('fallback::labels.all') . ' --']],
+                        $this->modules,
+                    )"
                 />
             </div>
             <div>
                 <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
                     {{ __('fallback::labels.status') }}
                 </label>
-                <x-synapse-select
-                    id="filterActive"
-                    name="filterActive"
-                    wire:model.live="filterActive"
+                <x-synapse-adv-select
+                    wire-model="filterActive"
+                    :live="true"
                     :options="[
-                        '' => '-- ' . __('fallback::labels.all') . ' --',
-                        '1' => __('fallback::labels.active'),
-                        '0' => __('fallback::labels.inactive'),
+                        ['value' => '', 'label' => '-- ' . __('fallback::labels.all') . ' --'],
+                        ['value' => '1', 'label' => __('fallback::labels.active')],
+                        ['value' => '0', 'label' => __('fallback::labels.inactive')],
                     ]"
                 />
             </div>

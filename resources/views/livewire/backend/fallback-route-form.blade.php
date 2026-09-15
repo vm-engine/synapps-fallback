@@ -74,10 +74,8 @@
                 <!-- Handler Type -->
                 <div class="form-box required">
                     <label for="handlerType">{{ __('fallback::labels.handler_type') }}</label>
-                    <x-synapse-select
-                        id="handlerType"
-                        name="handlerType"
-                        wire:model="handlerType"
+                    <x-synapse-adv-select
+                        wire-model="handlerType"
                         :options="$handlerTypes"
                     />
                     @error('handlerType')
@@ -95,8 +93,12 @@
                             wire:model="isActive"
                         >
                         <div class="relative">
-                            <div class="toggle-track {{ $isActive ? 'bg-brand-500' : 'bg-gray-200 dark:bg-gray-700' }} h-6 w-11 rounded-full transition-colors"></div>
-                            <div class="toggle-dot absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform {{ $isActive ? 'translate-x-5' : '' }}"></div>
+                            <div
+                                class="toggle-track {{ $isActive ? 'bg-brand-500' : 'bg-gray-200 dark:bg-gray-700' }} h-6 w-11 rounded-full transition-colors">
+                            </div>
+                            <div
+                                class="toggle-dot absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform {{ $isActive ? 'translate-x-5' : '' }}">
+                            </div>
                         </div>
                         <span class="text-sm text-gray-700 dark:text-gray-300">
                             {{ $isActive ? __('fallback::labels.active') : __('fallback::labels.inactive') }}

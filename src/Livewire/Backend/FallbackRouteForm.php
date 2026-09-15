@@ -125,7 +125,7 @@ class FallbackRouteForm extends Component
 
         return view('fallback::livewire.backend.fallback-route-form', [
             'breadcrumbs' => $breadcrumbs,
-            'handlerTypes' => array_combine(self::$handlerTypes, self::$handlerTypes),
+            'handlerTypes' => array_map(fn ($type) => ['value' => $type, 'label' => $type], self::$handlerTypes),
         ])->title($title);
     }
 }

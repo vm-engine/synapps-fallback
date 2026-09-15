@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- Migrated `fallback-route-list.blade.php`/`fallback-route-form.blade.php` off the removed `<x-synapse-select>` component to `<x-synapse-adv-select>` (the old component was removed from `vm-engine/synapse` v3.0). `FallbackRouteList::modules()` and `FallbackRouteForm::render()`'s `handlerTypes` view data reshaped to the value/label array format the new component requires.
+
 ## [1.0.5] - 2026-07-22
 
 ### Changed
