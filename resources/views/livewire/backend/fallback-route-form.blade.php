@@ -93,11 +93,9 @@
                             wire:model="isActive"
                         >
                         <div class="relative">
-                            <div
-                                class="toggle-track {{ $isActive ? 'bg-brand-500' : 'bg-gray-200 dark:bg-gray-700' }} h-6 w-11 rounded-full transition-colors">
+                            <div class="syn-toggler-track {{ $isActive ? 'syn-toggler-brand' : 'syn-toggler-off' }}">
                             </div>
-                            <div
-                                class="toggle-dot absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform {{ $isActive ? 'translate-x-5' : '' }}">
+                            <div class="syn-toggler-thumb {{ $isActive ? 'translate-x-5' : '' }}">
                             </div>
                         </div>
                         <span class="text-sm text-gray-700 dark:text-gray-300">

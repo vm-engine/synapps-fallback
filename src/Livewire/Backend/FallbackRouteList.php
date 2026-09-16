@@ -28,7 +28,7 @@ class FallbackRouteList extends Component
     #[Url()]
     public ?string $filterActive = null;
 
-    public int $limit = 10;
+    public int $perPage = 10;
 
     public function updated(): void
     {
@@ -107,7 +107,7 @@ class FallbackRouteList extends Component
         }
 
         return $query->orderBy('module')->orderBy('slug')
-            ->paginate($this->limit)
+            ->paginate($this->perPage)
             ->onEachSide(1);
     }
 

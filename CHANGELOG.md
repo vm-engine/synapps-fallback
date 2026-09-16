@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Renamed `FallbackRouteList::$limit` to `$perPage`** and adopted `<x-synapse-per-page-selector>` in place of the hand-rolled per-page `<select>`. Page-size options now standardize to the shared component's fixed 10/15/25/50 (was 10/25/50/100 — "15" is newly available, "100" is gone). `$limit` was not URL-bound, so no bookmark impact. See `.claude/plans/2026-09-16-per-page-selector-unification.md`.
+- **Semantic CSS migration across both Blade views** (`fallback-route-list`, `fallback-route-form`) — inline Tailwind utility soup replaced with `<x-synapse-panel>`, `<x-synapse-search-box>`, and `<x-synapse-badge>` wherever the markup matched, plus `vm-engine/synapse`'s `.syn-toggler-*`/`.syn-panel-body` semantic classes elsewhere. No visual redesign. See `.claude/plans/2026-09-16-synapps-fallback-semantic-css.md`.
+- Widened `vm-engine/synapse` dependency constraint to `^2.2|^3.0` for Synapse 3.0 compatibility.
 - Migrated `fallback-route-list.blade.php`/`fallback-route-form.blade.php` off the removed `<x-synapse-select>` component to `<x-synapse-adv-select>` (the old component was removed from `vm-engine/synapse` v3.0). `FallbackRouteList::modules()` and `FallbackRouteForm::render()`'s `handlerTypes` view data reshaped to the value/label array format the new component requires.
 
 ## [1.0.5] - 2026-07-22

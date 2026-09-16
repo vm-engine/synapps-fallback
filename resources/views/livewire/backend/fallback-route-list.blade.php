@@ -7,47 +7,40 @@
 
     <div class="space-y-5 sm:space-y-6">
 
-        <div class="dark:bg-white/3 rounded-2xl border border-gray-200 bg-white dark:border-gray-800">
-
-            <div class="flex justify-between">
-                <div class="px-5 py-4 sm:px-6 sm:py-5">
-                    <h3 class="text-base font-medium text-gray-800 dark:text-white/90">
-                        {{ __('fallback::labels.fallback_routes') }}
-                    </h3>
+        <x-synapse-panel :title="__('fallback::labels.fallback_routes')">
+            <x-slot:toolbar>
+                @canAccess('fallback.routes.create')
+                <div>
+                    <a
+                        class="btn primary"
+                        href="{{ backend_route('fallback.form') }}"
+                        wire:navigate
+                    >
+                        <span class="fa-solid fa-plus"></span>
+                        {{ __('fallback::labels.add_route') }}
+                    </a>
                 </div>
-                <div class="my-auto flex gap-3 px-5">
-                    @canAccess('fallback.routes.create')
-                    <div>
-                        <a
-                            class="btn primary"
-                            href="{{ backend_route('fallback.form') }}"
-                            wire:navigate
-                        >
-                            <span class="fa-solid fa-plus"></span>
-                            {{ __('fallback::labels.add_route') }}
-                        </a>
-                    </div>
-                    @endcanAccess
-                    <div class="input-group">
+                @endcanAccess
+                <x-synapse-search-box
+                    id="q"
+                    name="q"
+                    :placeholder="__('fallback::labels.search_placeholder')"
+                    wire:model.live.debounce="q"
+                >
+                    <x-slot:trailing>
                         <button
-                            class="input-group-item right btn"
                             type="button"
+                            class="btn"
                             title="{{ __('fallback::labels.advanced_filter') }}"
                             @click="drawerOpen = true"
-                        ><span class="fa-solid fa-filter"></span></button>
-                        <input
-                            class="form-input p-2"
-                            id="q"
-                            name="q"
-                            type="text"
-                            placeholder="{{ __('fallback::labels.search_placeholder') }}"
-                            wire:model.live.debounce="q"
                         >
-                    </div>
-                </div>
-            </div>
+                            <span class="fa-solid fa-filter"></span>
+                        </button>
+                    </x-slot:trailing>
+                </x-synapse-search-box>
+            </x-slot:toolbar>
 
-            <div class="border-t border-gray-100 dark:border-gray-800">
+            <div class="syn-panel-body">
                 <div class="max-w-full overflow-x-auto">
                     <table
                         class="datatable min-w-full"
@@ -84,7 +77,7 @@
                             @foreach ($this->routeList as $route)
                                 <tr wire:key="route-{{ $route->id }}">
                                     <td>
-                                        <p>{{ ($this->routeList->currentPage() - 1) * $limit + $i }}</p>
+                                        <p>{{ ($this->routeList->currentPage() - 1) * $perPage + $i }}</p>
                                     </td>
                                     <td>
                                         <p class="font-mono text-sm">{{ $route->slug }}</p>
@@ -98,11 +91,9 @@
                                         </p>
                                     </td>
                                     <td>
-                                        <span
-                                            class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300"
-                                        >
+                                        <x-synapse-badge color="gray">
                                             {{ $route->handler_type }}
-                                        </span>
+                                        </x-synapse-badge>
                                     </td>
                                     <td>
                                         <p>{{ $route->module }}</p>
@@ -121,11 +112,9 @@
                                             {{ $route->is_active ? __('fallback::labels.active') : __('fallback::labels.inactive') }}
                                         </button>
                                     @else
-                                        <span
-                                            class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium {{ $route->is_active ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300' : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300' }}"
-                                        >
+                                        <x-synapse-badge :color="$route->is_active ? 'success' : 'danger'">
                                             {{ $route->is_active ? __('fallback::labels.active') : __('fallback::labels.inactive') }}
-                                        </span>
+                                        </x-synapse-badge>
                                         @endcanAccess
                                     </td>
                                     <td>
@@ -180,25 +169,8 @@
                 </div>
             </div>
 
-            <div class="flex gap-2 p-3">
-                <div class="flex-none p-1">
-                    <select
-                        class="shadow-theme-sm rounded-sm p-1"
-                        id="limit"
-                        name="limit"
-                        wire:model.live="limit"
-                    >
-                        <option value="10">10</option>
-                        <option value="25">25</option>
-                        <option value="50">50</option>
-                        <option value="100">100</option>
-                    </select>
-                </div>
-                <div class="pagination-container flex-1 grow">
-                    {{ $this->routeList->links() }}
-                </div>
-            </div>
-        </div>
+            <x-synapse-per-page-selector :paginator="$this->routeList" />
+        </x-synapse-panel>
     </div>
 
     @php
