@@ -38,6 +38,7 @@ class FallbackRoutingMiddleware
         $params = $fallback['params'];
 
         if ($handlerType === 'view') {
+            /** @var view-string $handler */
             $action['uses'] = fn () => view($handler, $params);
         } elseif ($handlerType === 'livewire') {
             // Mirror how Route::livewire() works: delegate to LivewirePageController

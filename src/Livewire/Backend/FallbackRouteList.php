@@ -85,6 +85,9 @@ class FallbackRouteList extends Component
         }
     }
 
+    /**
+     * @return LengthAwarePaginator<int, FallbackRoute>
+     */
     #[Computed()]
     public function routeList(): LengthAwarePaginator
     {
@@ -111,6 +114,9 @@ class FallbackRouteList extends Component
             ->onEachSide(1);
     }
 
+    /**
+     * @return array<int, array{value: string, label: string}>
+     */
     #[Computed()]
     public function modules(): array
     {
@@ -119,8 +125,8 @@ class FallbackRouteList extends Component
             ->pluck('module')
             ->sort()
             ->values()
-            ->map(fn ($module) => ['value' => $module, 'label' => $module])
-            ->toArray();
+            ->map(fn (mixed $module): array => ['value' => (string) $module, 'label' => (string) $module])
+            ->all();
     }
 
     public function render(): View

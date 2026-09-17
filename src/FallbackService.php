@@ -11,6 +11,8 @@ class FallbackService
 {
     /**
      * Register (or update) a fallback route for the given slug.
+     *
+     * @param  array<string, mixed>  $params
      */
     public function register(
         string $slug,
