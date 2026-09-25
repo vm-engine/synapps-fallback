@@ -10,16 +10,14 @@
         <x-synapse-panel :title="__('fallback::labels.fallback_routes')">
             <x-slot:toolbar>
                 @canAccess('fallback.routes.create')
-                <div>
-                    <a
-                        class="btn primary"
-                        href="{{ backend_route('fallback.form') }}"
-                        wire:navigate
-                    >
-                        <span class="fa-solid fa-plus"></span>
-                        {{ __('fallback::labels.add_route') }}
-                    </a>
-                </div>
+                <a
+                    class="btn primary"
+                    href="{{ backend_route('fallback.form') }}"
+                    wire:navigate
+                >
+                    <span class="fa-solid fa-plus"></span>
+                    {{ __('fallback::labels.add_route') }}
+                </a>
                 @endcanAccess
                 <x-synapse-search-box
                     id="q"
