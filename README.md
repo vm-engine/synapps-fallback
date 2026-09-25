@@ -133,6 +133,42 @@ return [
 
 ---
 
+## Multilanguage URLs
+
+Driven by the existing Synapse config — no extra keys:
+
+| Config | Role |
+|---|---|
+| `synapps.apps.multi_language` | `false` → behaviour unchanged. `true` → locale-prefixed URLs |
+| `synapps.apps.enabled_languages` | Valid URL prefixes, e.g. `['en', 'id']` |
+| `app.locale` | Default locale for redirects |
+
+With multi-language on:
+
+| Request | Result |
+|---|---|
+| `/id/about-us` | Resolves slug `about-us`, sets `app()->setLocale('id')` and `DbLang` to `id` |
+| `/about-us?x=1` | `301` → `/en/about-us?x=1` (only if `about-us` is a registered active slug) |
+| `/fr/about-us` (`fr` not enabled) | Looked up as literal slug `fr/about-us` → normally `404` |
+| `/apps/...` (backend prefix) | Never prefixed or redirected |
+
+Slugs are registered **without** a locale — one row serves every language. The cache key is the unprefixed slug.
+
+Livewire updates keep the page locale: `SetFallbackLocale` runs on the catch-all route and is registered as Livewire persistent middleware.
+
+### Building links
+
+Never hand-build `'/'.$slug` links — use:
+
+```php
+Fallback::url('about-us');        // /id/about-us (current locale), or /about-us when multi-language is off
+Fallback::url('about-us', 'en');  // /en/about-us
+```
+
+Known limit: a bare `/en` has no slug and only resolves if something registers the empty slug.
+
+---
+
 ## Caching
 
 Each slug lookup is cached under `synfallback:slug:{slug}` as a plain array (`handler_type`, `handler`, `params`) — not the hydrated `FallbackRoute` model — since v1.0.4, keeping the cache payload small and avoiding an Eloquent rehydration on every cache hit. The cache is automatically invalidated by `Fallback::register()` and `Fallback::forget()`. Set `cache_ttl` to `0` to disable caching entirely (useful for development).

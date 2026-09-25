@@ -229,4 +229,5 @@ php artisan synfallback:list --active     # Show only active routes
 - **`routes/web.php` must exist** (even if empty) — Synapse's `SynapseRouteServiceProvider` requires it for every module in `module_path.general`
 - **`updateOrCreate` on slug** — calling `register()` with an existing slug updates it; no duplicate error
 - **Cache key format** — `synfallback:slug:{slug}` — cleared on every mutation via `FallbackService`
+- **Multilanguage URLs** — when `synapps.apps.multi_language` is on, `/{locale}/{slug}` resolves `{slug}` (locale ∈ `synapps.apps.enabled_languages`); unprefixed registered slugs 301 to `/{app.locale}/{slug}`; backend-prefix paths are skipped. `SetFallbackLocale` (catch-all + Livewire persistent middleware) sets app/DbLang locale. Consumers build links with `Fallback::url()`. Tests that hit unprefixed slugs must pin `multi_language => false` — this host app runs with it on.
 - **Stale route cache** — if the catch-all does not appear, run `php artisan route:clear` (can happen after first install before cache was cleared)

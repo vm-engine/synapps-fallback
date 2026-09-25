@@ -9,6 +9,7 @@ use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
 use VmEngine\SynFallback\Console\Commands\FallbackListCommand;
 use VmEngine\SynFallback\Http\Middleware\FallbackRoutingMiddleware;
+use VmEngine\SynFallback\Http\Middleware\SetFallbackLocale;
 use VmEngine\SynFallback\Livewire\Backend\FallbackRouteForm;
 use VmEngine\SynFallback\Livewire\Backend\FallbackRouteList;
 
@@ -30,6 +31,8 @@ class SynFallbackServiceProvider extends ServiceProvider
         Livewire::component('fallback-route-list', FallbackRouteList::class);
         Livewire::component('fallback-route-form', FallbackRouteForm::class);
 
+        Livewire::addPersistentMiddleware([SetFallbackLocale::class]);
+
         if ($this->app->runningInConsole()) {
             $this->publishes([
                 __DIR__.'/../config/synfallback.php' => config_path('synfallback.php'),
@@ -42,7 +45,7 @@ class SynFallbackServiceProvider extends ServiceProvider
         $this->app->booted(function (): void {
             Route::get('/{path}', fn () => abort(404))
                 ->where('path', '.*')
-                ->middleware(['web', FallbackRoutingMiddleware::class])
+                ->middleware(['web', SetFallbackLocale::class, FallbackRoutingMiddleware::class])
                 ->name('synfallback.dispatch');
         });
     }

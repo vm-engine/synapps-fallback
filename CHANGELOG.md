@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Multilanguage URLs** — when `synapps.apps.multi_language` is on, fallback slugs are served under an enabled-locale prefix (`/id/about-us`), setting `app()->setLocale()` and `DbLang`. Unprefixed registered slugs `301` to `/{app.locale}/...` (query string kept); backend-prefix paths are never redirected, and no redirect is issued if `app.locale` itself isn't an enabled language (misconfig guard). New `SetFallbackLocale` middleware on the catch-all route, registered as Livewire persistent middleware so `/livewire/update` keeps the page locale. New `Fallback::url($slug, ?$locale)`, `Fallback::splitLocale($path)`, `Fallback::isMultiLanguage()`. Single-language installs are unaffected.
+
 ### Fixed
 - "Add Route" toolbar button was shorter than the search box (extra wrapper div).
 

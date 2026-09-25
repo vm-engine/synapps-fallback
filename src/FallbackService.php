@@ -84,4 +84,51 @@ class FallbackService
     {
         Cache::forget("synfallback:slug:{$slug}");
     }
+
+    /**
+     * Whether locale-prefixed URLs are enabled (Synapse `synapps.apps.multi_language`).
+     */
+    public function isMultiLanguage(): bool
+    {
+        return (bool) config('synapps.apps.multi_language', false);
+    }
+
+    /**
+     * Split a leading enabled-locale segment off a path.
+     *
+     * Returns [locale, slug]; locale is null when multi-language is off or the
+     * first segment is not an enabled language (the whole path is the slug).
+     *
+     * @return array{0: string|null, 1: string}
+     */
+    public function splitLocale(string $path): array
+    {
+        $path = trim($path, '/');
+
+        if (! $this->isMultiLanguage()) {
+            return [null, $path];
+        }
+
+        [$first, $rest] = array_pad(explode('/', $path, 2), 2, '');
+
+        if (in_array($first, (array) config('synapps.apps.enabled_languages', []), true)) {
+            return [$first, $rest];
+        }
+
+        return [null, $path];
+    }
+
+    /**
+     * Build the public URL for a fallback slug, locale-prefixed when multi-language is on.
+     */
+    public function url(string $slug, ?string $locale = null): string
+    {
+        $slug = trim($slug, '/');
+
+        if (! $this->isMultiLanguage()) {
+            return url($slug);
+        }
+
+        return url(trim(($locale ?? app()->getLocale()).'/'.$slug, '/'));
+    }
 }

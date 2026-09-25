@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Livewire\Mechanisms\HandleRouting\LivewirePageController;
 use Symfony\Component\HttpFoundation\Response;
+use VmEngine\SynFallback\Facades\Fallback;
 use VmEngine\SynFallback\Models\FallbackRoute;
 
 class FallbackRoutingMiddleware
@@ -16,18 +17,36 @@ class FallbackRoutingMiddleware
     public function handle(Request $request, Closure $next): Response
     {
         $path = ltrim($request->path(), '/');
+        [$locale, $slug] = Fallback::splitLocale($path);
         $ttl = config('synfallback.cache_ttl', 60);
 
         $fallback = $ttl > 0
             ? Cache::remember(
-                "synfallback:slug:{$path}",
+                "synfallback:slug:{$slug}",
                 $ttl,
-                fn () => $this->lookup($path)
+                fn () => $this->lookup($slug)
             )
-            : $this->lookup($path);
+            : $this->lookup($slug);
 
         if (! $fallback) {
             abort(404);
+        }
+
+        $defaultLocale = (string) config('app.locale');
+
+        // Only redirect when the default locale is itself enabled — otherwise the
+        // target would 404 and take every page down with it.
+        if ($locale === null
+            && Fallback::isMultiLanguage()
+            && ! $this->isBackendPath($path)
+            && in_array($defaultLocale, (array) config('synapps.apps.enabled_languages', []), true)
+        ) {
+            $query = $request->getQueryString();
+
+            return redirect()->to(
+                Fallback::url($slug, $defaultLocale).($query ? '?'.$query : ''),
+                301
+            );
         }
 
         $route = $request->route();
@@ -79,5 +98,15 @@ class FallbackRoutingMiddleware
             'handler' => $fallback->handler,
             'params' => $fallback->params ?? [],
         ];
+    }
+
+    /**
+     * Whether the path sits under the backend prefix, which is never locale-prefixed.
+     */
+    private function isBackendPath(string $path): bool
+    {
+        $prefix = trim((string) config('synapps.auth.routes.backend_prefix', '/apps'), '/');
+
+        return $prefix !== '' && ($path === $prefix || str_starts_with($path, $prefix.'/'));
     }
 }

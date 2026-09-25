@@ -16,6 +16,11 @@ use VmEngine\SynFallback\Models\FallbackRoute;
 
 uses(RefreshDatabase::class);
 
+beforeEach(function (): void {
+    // These tests cover single-language behaviour; the host app may have multi_language on.
+    config(['synapps.apps.multi_language' => false]);
+});
+
 // -------------------------------------------------------------------------
 // HTTP-level route resolution
 // -------------------------------------------------------------------------
