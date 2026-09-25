@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **PHPStan config trimmed to zero ignores** — the blanket `ignoreErrors` patterns and empty baseline are gone; `src/` passes level 7 without them under current Larastan.
+
+### Changed
 - **Added a `phpstan.neon` gate and fixed the remaining type issues** — a package-level PHPStan config (level 7 + Larastan + scoped ignores + empty baseline) mirroring `synapps-auth` now keeps `src/` at zero reported errors. Fixes: generic `@property array<string, mixed>|null $params` and `@use HasFactory<Factory<FallbackRoute>>` on `FallbackRoute`; generic `@method` signatures on the `Fallback` facade; `@param array<string, mixed>` on `FallbackService::register()`; `view-string` annotation for the middleware `view` branch's DB-driven handler name; typed `routeList()` (`LengthAwarePaginator<int, FallbackRoute>`) and `modules()` (`array<int, array{value: string, label: string}>`) returns.
 - **Renamed `FallbackRouteList::$limit` to `$perPage`** and adopted `<x-synapse-per-page-selector>` in place of the hand-rolled per-page `<select>`. Page-size options now standardize to the shared component's fixed 10/15/25/50 (was 10/25/50/100 — "15" is newly available, "100" is gone). `$limit` was not URL-bound, so no bookmark impact. See `.claude/plans/2026-09-16-per-page-selector-unification.md`.
 - **Semantic CSS migration across both Blade views** (`fallback-route-list`, `fallback-route-form`) — inline Tailwind utility soup replaced with `<x-synapse-panel>`, `<x-synapse-search-box>`, and `<x-synapse-badge>` wherever the markup matched, plus `vm-engine/synapse`'s `.syn-toggler-*`/`.syn-panel-body` semantic classes elsewhere. No visual redesign. See `.claude/plans/2026-09-16-synapps-fallback-semantic-css.md`.
