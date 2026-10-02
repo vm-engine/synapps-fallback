@@ -11,7 +11,7 @@ Any module registers its dynamic slugs into a single `fallback_routes` table. A 
 - PHP 8.2+
 - Laravel 12.x
 - Livewire (transitive via `vm-engine/synapse`, currently ^4.0)
-- `vm-engine/synapse` ^2.2
+- `vm-engine/synapse` ^3.0 (admin views use `<x-synapse-adv-select>` and the CSP-safe Alpine build)
 - `vm-engine/synapps-auth` (dev-role check on the admin UI only)
 
 ---

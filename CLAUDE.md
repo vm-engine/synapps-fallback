@@ -194,7 +194,7 @@ packages/synapps-fallback/
 **Code Quality (from main Laravel project root):**
 ```bash
 # PHPStan (run BEFORE Pint)
-./vendor/bin/phpstan analyse packages/synapps-fallback/src/ --level=5
+./vendor/bin/phpstan analyse -c packages/synapps-fallback/phpstan.neon --memory-limit=1G   # level 7, no ignores
 
 # Pint formatting
 ./vendor/bin/pint packages/synapps-fallback/

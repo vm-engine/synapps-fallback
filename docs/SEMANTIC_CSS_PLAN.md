@@ -1,6 +1,8 @@
 # Semantic CSS Plan — synapps-fallback
 
-Same pattern as `packages/synapse` (see `.claude/plans/2026-08-25-synapse-semantic-css.md`). Not implemented yet — inventory only.
+> **Status (2026-09-27): done** — semantic CSS migration + per-page selector unification (see `CHANGELOG.md`). Kept for history.
+
+Same pattern as `packages/synapse` (see `.claude/plans/2026-08-25-synapse-semantic-css.md`).
 
 ## Candidate files
 

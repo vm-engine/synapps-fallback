@@ -6,6 +6,7 @@ namespace VmEngine\SynFallback\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Cache;
 use Livewire\Mechanisms\HandleRouting\LivewirePageController;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,6 +19,21 @@ class FallbackRoutingMiddleware
     {
         $path = ltrim($request->path(), '/');
         [$locale, $slug] = Fallback::splitLocale($path);
+
+        // A bare locale prefix ("/id") is the site home in that language:
+        // run whatever route serves "/" (SetFallbackLocale already set the locale).
+        if ($locale !== null && $slug === '') {
+            $home = $this->homeRoute();
+
+            if ($home === null) {
+                abort(404);
+            }
+
+            $request->route()->setAction($home->getAction());
+
+            return $next($request);
+        }
+
         $ttl = config('synfallback.cache_ttl', 60);
 
         $fallback = $ttl > 0
@@ -98,6 +114,23 @@ class FallbackRoutingMiddleware
             'handler' => $fallback->handler,
             'params' => $fallback->params ?? [],
         ];
+    }
+
+    /**
+     * The first GET route serving "/", skipping this catch-all (whose ".*"
+     * pattern matches "/" too).
+     */
+    private function homeRoute(): ?Route
+    {
+        $home = Request::create('/', 'GET');
+
+        foreach (app('router')->getRoutes()->get('GET') as $route) {
+            if ($route->getName() !== 'synfallback.dispatch' && $route->matches($home)) {
+                return $route;
+            }
+        }
+
+        return null;
     }
 
     /**

@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace VmEngine\SynFallback;
 
+use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
 use VmEngine\SynFallback\Console\Commands\FallbackListCommand;
 use VmEngine\SynFallback\Http\Middleware\FallbackRoutingMiddleware;
+use VmEngine\SynFallback\Http\Middleware\RedirectRootToDefaultLocale;
 use VmEngine\SynFallback\Http\Middleware\SetFallbackLocale;
 use VmEngine\SynFallback\Livewire\Backend\FallbackRouteForm;
 use VmEngine\SynFallback\Livewire\Backend\FallbackRouteList;
@@ -32,6 +34,9 @@ class SynFallbackServiceProvider extends ServiceProvider
         Livewire::component('fallback-route-form', FallbackRouteForm::class);
 
         Livewire::addPersistentMiddleware([SetFallbackLocale::class]);
+
+        // "/" redirects to "/{default locale}" when multi-language is on.
+        $this->app->make(Router::class)->pushMiddlewareToGroup('web', RedirectRootToDefaultLocale::class);
 
         if ($this->app->runningInConsole()) {
             $this->publishes([

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Route;
 use Livewire\Livewire;
 use VmEngine\SynFallback\Facades\Fallback;
 use VmEngine\SynFallback\Http\Middleware\SetFallbackLocale;
@@ -147,5 +148,40 @@ describe('Multi-language off', function (): void {
         $this->get('/en/about-us')->assertNotFound();
 
         expect(app()->getLocale())->toBe('en');
+    });
+});
+
+describe('Locale home', function (): void {
+    it('serves the site home at a bare locale prefix, in that locale', function (): void {
+        Route::middleware('web')->get('/', fn () => 'home:'.app()->getLocale())->name('test.home');
+
+        $this->get('/id')->assertOk()->assertSee('home:id');
+        $this->get('/en/')->assertOk()->assertSee('home:en');
+    });
+
+    it('redirects the bare root to the default locale, keeping the query string', function (): void {
+        Route::middleware('web')->get('/', fn () => 'home:'.app()->getLocale())->name('test.home');
+
+        $this->get('/?ref=ad')->assertStatus(302)->assertRedirect(url('en').'?ref=ad');
+    });
+
+    it('serves the bare root directly when multi-language is off', function (): void {
+        config(['synapps.apps.multi_language' => false]);
+        Route::middleware('web')->get('/', fn () => 'home:'.app()->getLocale())->name('test.home');
+
+        $this->get('/')->assertOk()->assertSee('home:en');
+    });
+
+    it('does not redirect the root to a default locale that is not enabled', function (): void {
+        config(['app.locale' => 'fr']);
+        Route::middleware('web')->get('/', fn () => 'home:'.app()->getLocale())->name('test.home');
+
+        $this->get('/')->assertOk()->assertSee('home:fr');
+    });
+
+    it('treats a bare prefix that is not an enabled locale as an ordinary slug', function (): void {
+        Route::middleware('web')->get('/', fn () => 'home:'.app()->getLocale())->name('test.home');
+
+        $this->get('/fr')->assertNotFound();
     });
 });
