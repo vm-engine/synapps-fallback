@@ -19,7 +19,7 @@
     "require": {
         "php": "^8.2",
         "vm-engine/synapse": "^3.0",
-        "vm-engine/synapps-auth": "@dev"
+        "vm-engine/synapps-auth": "^3.0"
     },
     "require-dev": {
         "pestphp/pest": "^3.0|^4.0",

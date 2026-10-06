@@ -29,7 +29,7 @@ Any module registers its dynamic slugs into a single `fallback_routes` table. A 
         }
     ],
     "require": {
-        "vm-engine/synapps-fallback": "^1.0"
+        "vm-engine/synapps-fallback": "^2.0"
     }
 }
 ```

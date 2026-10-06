@@ -5,7 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0] - 2026-10-06
+
+**Breaking:**
+- Requires `vm-engine/synapse` ^3.0 and `vm-engine/synapps-auth` ^3.0 (auth was `@dev`). Stay on 1.x (`v1` branch) for Synapse 2.x.
+- `FallbackRouteList::$limit` is now `$perPage` — update subclasses, `wire:model`s or links that set `limit`.
+- With `synapps.apps.multi_language` on, unprefixed fallback slugs now `301` to `/{app.locale}/...` and `/` `302`s to `/{app.locale}`. Sites with multi-language off are unaffected.
 
 ### Added
 - **Locale home + root redirect** — with multi-language on, a bare locale prefix (`/id`) now serves the site home (whatever route answers `/`) in that language instead of 404ing, and `/` redirects (302, query string kept) to `/{app.locale}` — only when that locale is enabled. New `RedirectRootToDefaultLocale` middleware on the `web` group (acts on GET/HEAD `/` only); `FallbackRoutingMiddleware` resolves the home route skipping its own catch-all. 302 rather than 301 so browsers don't cache a root redirect that would break if multi-language is turned off.
