@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-11-03
+
+### Fixed
+- The backend fallback-route form and list views no longer `@include('synapps::components.layouts.partials.loader')`. That partial has been dropped from Synapse's layout stubs, so on a host whose layout resources no longer ship it the include raised `View [synapps::components.layouts.partials.loader] not found` and took the whole page down.
+
 ## [2.0.0] - 2026-10-06
 
 **Breaking:**
