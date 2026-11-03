@@ -1,5 +1,4 @@
 <div x-data="{ pageName: 'Fallback Routes', isHome: false, drawerOpen: false }">
-    @include('synapps::components.layouts.partials.loader')
     @include('synapps::components.layouts.partials.breadcrumbs')
 
     <!-- Confirmation Dialog -->

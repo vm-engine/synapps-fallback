@@ -2,7 +2,6 @@
     class="relative overflow-y-auto"
     x-data="{ pageName: 'Fallback Route Form', isHome: false }"
 >
-    @include('synapps::components.layouts.partials.loader')
     @include('synapps::components.layouts.partials.breadcrumbs')
 
     <div class="card mb-6">
