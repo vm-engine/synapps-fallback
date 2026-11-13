@@ -2,7 +2,7 @@
     class="relative overflow-y-auto"
     x-data="{ pageName: 'Fallback Route Form', isHome: false }"
 >
-    @include('synapps::components.layouts.partials.breadcrumbs')
+    <x-synapse-breadcrumbs :breadcrumbs="$breadcrumbs ?? null" />
 
     <div class="card mb-6">
         <div class="card-header">
@@ -139,7 +139,7 @@
                 type="button"
                 wire:click="save"
             >
-                <span class="fa-solid fa-floppy-disk"></span>
+                <span class="ph ph-floppy-disk"></span>
                 {{ __('fallback::labels.save') }}
             </button>
         </div>

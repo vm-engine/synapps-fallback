@@ -133,7 +133,7 @@ class FallbackRouteList extends Component
     {
         $breadcrumbs = Breadcrumbs::make(
             label: __('fallback::labels.fallback_routes'),
-            icon: 'fa-solid fa-route',
+            icon: 'ph ph-path',
         );
 
         synav()->setActiveMenu('fallback.index');

@@ -1,5 +1,5 @@
 <div x-data="{ pageName: 'Fallback Routes', isHome: false, drawerOpen: false }">
-    @include('synapps::components.layouts.partials.breadcrumbs')
+    <x-synapse-breadcrumbs :breadcrumbs="$breadcrumbs ?? null" />
 
     <!-- Confirmation Dialog -->
     <x-synapse-confirm-dialog />
@@ -14,7 +14,7 @@
                     href="{{ backend_route('fallback.form') }}"
                     wire:navigate
                 >
-                    <span class="fa-solid fa-plus"></span>
+                    <span class="ph ph-plus"></span>
                     {{ __('fallback::labels.add_route') }}
                 </a>
                 @endcanAccess
@@ -31,7 +31,7 @@
                             title="{{ __('fallback::labels.advanced_filter') }}"
                             @click="drawerOpen = true"
                         >
-                            <span class="fa-solid fa-filter"></span>
+                            <span class="ph ph-funnel"></span>
                         </button>
                     </x-slot:trailing>
                 </x-synapse-search-box>
@@ -104,7 +104,7 @@
                                             title="{{ __('fallback::labels.toggle_status') }}"
                                         >
                                             <span
-                                                class="fa-solid {{ $route->is_active ? 'fa-check' : 'fa-xmark' }} mr-1"
+                                                class="ph {{ $route->is_active ? 'ph-check' : 'ph-x' }} mr-1"
                                             ></span>
                                             {{ $route->is_active ? __('fallback::labels.active') : __('fallback::labels.inactive') }}
                                         </button>
@@ -122,7 +122,7 @@
                                                 href="{{ backend_route('fallback.form', ['id' => $route->id]) }}"
                                                 wire:navigate
                                             >
-                                                <span class="fa-solid fa-edit"></span>
+                                                <span class="ph ph-pencil-simple"></span>
                                                 <span class="tooltip">{{ __('fallback::labels.edit') }}</span>
                                             </a>
                                             @endcanAccess
@@ -136,13 +136,13 @@
                                                     confirmText: '{{ __('fallback::labels.yes_delete') }}',
                                                     cancelText: '{{ __('fallback::labels.cancel') }}',
                                                     confirmColor: 'danger',
-                                                    icon: 'fa-solid fa-trash',
+                                                    icon: 'ph ph-trash',
                                                     wireMethod: 'delete',
                                                     wireParams: ['{{ $route->delete_token }}'],
                                                     wireComponent: '{{ $this->getId() }}'
                                                 })"
                                             >
-                                                <span class="fa-solid fa-trash"></span>
+                                                <span class="ph ph-trash"></span>
                                                 <span class="tooltip">{{ __('fallback::labels.delete') }}</span>
                                             </button>
                                             @endcanAccess
@@ -171,7 +171,7 @@
     </div>
 
     @php
-        $advanceTitle = '<span class="fa-solid fa-filter mr-2"></span>' . __('fallback::labels.advanced_filter');
+        $advanceTitle = '<span class="ph ph-funnel mr-2"></span>' . __('fallback::labels.advanced_filter');
     @endphp
     <x-synapse-drawer :title="$advanceTitle">
         <div class="space-y-6">

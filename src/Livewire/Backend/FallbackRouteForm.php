@@ -111,10 +111,10 @@ class FallbackRouteForm extends Component
         $breadcrumbs = Breadcrumbs::make(
             __('fallback::labels.fallback_routes'),
             backend_route('fallback.index'),
-            'fa-solid fa-route',
+            'ph ph-path',
         )->add(
             label: $this->route ? __('fallback::labels.edit_route') : __('fallback::labels.add_route'),
-            icon: 'fa-solid fa-pen',
+            icon: 'ph ph-pencil-simple',
         );
 
         synav()->setActiveMenu('fallback.index');
