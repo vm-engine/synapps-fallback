@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-28
+
+### Fixed
+- Routes registered after the catch-all are no longer answered with its 404.
+
+### Added
+- With `synapps-tenancy`, central and each tenant have their own fallback routes and route cache. Run `php artisan migrate` and `php artisan tenancy:migrate`.
+- Database-per-tenant tenancy only; shared tables are not supported.
+
 ## [2.1.2] - 2026-12-26
 
 ### Changed

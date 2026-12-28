@@ -6,6 +6,7 @@ namespace VmEngine\SynFallback;
 
 use Illuminate\Support\Facades\Cache;
 use VmEngine\SynFallback\Models\FallbackRoute;
+use VmEngine\Tenancy\Facades\CurrentTenant;
 
 class FallbackService
 {
@@ -78,11 +79,21 @@ class FallbackService
     }
 
     /**
+     * The cache key of a slug. The store is shared by every owner, so a tenant's carries its id.
+     */
+    public function cacheKey(string $slug): string
+    {
+        $tenantId = class_exists(CurrentTenant::class) ? CurrentTenant::id() : null;
+
+        return 'synfallback:'.($tenantId === null ? '' : "t{$tenantId}:")."slug:{$slug}";
+    }
+
+    /**
      * Remove the cache entry for the given slug.
      */
     public function clearCache(string $slug): void
     {
-        Cache::forget("synfallback:slug:{$slug}");
+        Cache::forget($this->cacheKey($slug));
     }
 
     /**

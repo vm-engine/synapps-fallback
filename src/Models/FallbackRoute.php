@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use VmEngine\Synapse\Traits\WithDeleteToken;
+use VmEngine\SynFallback\Traits\TenantAware;
 
 /**
  * @property int $id
@@ -26,6 +27,7 @@ class FallbackRoute extends Model
     /** @use HasFactory<Factory<FallbackRoute>> */
     use HasFactory;
 
+    use TenantAware;
     use WithDeleteToken;
 
     protected $table = 'fallback_routes';

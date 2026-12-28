@@ -14,6 +14,7 @@ use VmEngine\SynFallback\Models\FallbackRoute;
  * @method static bool exists(string $slug)
  * @method static void registerMany(array<int, array{slug: string, handler: string, module: string, params?: array<string, mixed>, handler_type?: string}> $entries)
  * @method static void clearCache(string $slug)
+ * @method static string cacheKey(string $slug)
  * @method static bool isMultiLanguage()
  * @method static array{0: string|null, 1: string} splitLocale(string $path)
  * @method static string url(string $slug, ?string $locale = null)

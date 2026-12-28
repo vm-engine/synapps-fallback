@@ -280,3 +280,9 @@ describe('Caching', function (): void {
         expect(Cache::has('synfallback:slug:bye-page'))->toBeFalse();
     });
 });
+
+it('leaves a route registered after the catch-all to answer', function () {
+    app('router')->middleware('web')->get('/registered-late', fn () => 'late');
+
+    $this->get('/registered-late')->assertOk()->assertSee('late');
+});

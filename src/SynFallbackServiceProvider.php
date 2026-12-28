@@ -51,7 +51,9 @@ class SynFallbackServiceProvider extends ServiceProvider
             Route::get('/{path}', fn () => abort(404))
                 ->where('path', '.*')
                 ->middleware(['web', SetFallbackLocale::class, FallbackRoutingMiddleware::class])
-                ->name('synfallback.dispatch');
+                ->name('synfallback.dispatch')
+                // Matched last, even against routes registered after this one.
+                ->fallback();
         });
     }
 }

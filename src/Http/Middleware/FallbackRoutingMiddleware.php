@@ -38,7 +38,7 @@ class FallbackRoutingMiddleware
 
         $fallback = $ttl > 0
             ? Cache::remember(
-                "synfallback:slug:{$slug}",
+                Fallback::cacheKey($slug),
                 $ttl,
                 fn () => $this->lookup($slug)
             )
