@@ -9,7 +9,7 @@
     },
     "name": "Synapse Fallback Routes",
     "description": "Database-driven dynamic fallback route registry for Synapse modules.",
-    "version": "2.1.2",
+    "version": "2.2.0",
     "author": "Adods",
     "email": "theadods@gmail.com",
     "url_prefix": "fallback",
