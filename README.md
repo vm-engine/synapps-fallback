@@ -25,7 +25,7 @@ Any module registers its dynamic slugs into a single `fallback_routes` table. A 
     "repositories": [
         {
             "type": "vcs",
-            "url": "ssh://git@repo.4visionmedia.com:40288/vm-engine/synapps-fallback.git"
+            "url": "ssh://git@github.com/vm-engine/synapps-fallback.git"
         }
     ],
     "require": {
